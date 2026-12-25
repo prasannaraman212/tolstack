@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tolstack"
+version = "0.1.0"
+description = "Windows desktop tolerance stack-up application (STEP measurement, ISO 286/2768 lookup, WC/RSS/Monte Carlo, reports)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "cadquery-ocp>=7.7",
+    "PySide6>=6.6",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "openpyxl>=3.1",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4.4"]
+
+[project.gui-scripts]
+tolstack = "tolstack.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
